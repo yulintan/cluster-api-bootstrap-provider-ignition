@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cabpi-controller-manager
+  namespace: cabpi-system
+  labels:
+    control-plane: cabpi-controller-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      control-plane: cabpi-controller-manager
+  template:
+    metadata:
+      labels:
+        control-plane: cabpi-controller-manager
+    spec:
+      serviceAccountName: cabpi-controller-manager
+      containers:
+        - name: manager
+          image: ghcr.io/yulintan/cluster-api-bootstrap-provider-ignition:latest
+          args:
+            - --leader-elect
+          ports:
+            - containerPort: 8081
+              name: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

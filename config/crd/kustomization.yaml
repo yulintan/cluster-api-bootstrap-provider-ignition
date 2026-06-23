@@ -1,0 +1,3 @@
+resources:
+  - bases/bootstrap.ignition.cluster.x-k8s.io_ignitionkubeadmconfigs.yaml
+  - bases/bootstrap.ignition.cluster.x-k8s.io_ignitionkubeadmconfigtemplates.yaml
